@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Christmas with Pivy — a little Christmas magic, made with love.">
+  <title>Christmas with Pivy</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div id="stage" aria-label="ต้นคริสต์มาสสามมิติ"></div>
+    <div class="sky-glow"></div><div class="grain"></div><div class="vignette"></div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-star">✦</span><span>CHRISTMAS <i>WITH</i> PIVY</span></div>
+      <button id="language" class="language" type="button" aria-label="Switch language">TH / EN</button>
+    </header>
+
+    <section class="intro-copy" id="introCopy">
+      <p class="eyebrow" data-th="คริสต์มาสนี้ มีบางอย่างอยากมอบให้พี่" data-en="A LITTLE CHRISTMAS MAGIC FOR YOU">คริสต์มาสนี้ มีบางอย่างอยากมอบให้พี่</p>
+      <h1>Merry<br><em>Christmas</em></h1>
+      <p class="subcopy" data-th="ของขวัญชิ้นเล็ก ๆ ที่ผมตั้งใจทำให้พี่ไอวี" data-en="A little gift, made with all my heart.">ของขวัญชิ้นเล็ก ๆ ที่ผมตั้งใจทำให้พี่ไอวี</p>
+    </section>
+
+    <div class="tree-controls" id="treeControls">
+      <span class="hint" data-th="ลากซ้าย–ขวาเพื่อหมุน · ใช้สองนิ้วเพื่อซูม" data-en="DRAG LEFT / RIGHT TO ROTATE · PINCH TO ZOOM">ลากซ้าย–ขวาเพื่อหมุน · ใช้สองนิ้วเพื่อซูม</span>
+      <div class="control-buttons">
+        <button id="lightsBtn" class="glass active" type="button">✧ <span data-th="ไฟ" data-en="LIGHTS">ไฟ</span></button>
+        <button id="snowBtn" class="glass active" type="button">❄ <span data-th="หิมะ" data-en="SNOW">หิมะ</span></button>
+        <button id="rotateBtn" class="glass active" type="button">↻ <span data-th="หมุนอัตโนมัติ" data-en="AUTO">หมุนอัตโนมัติ</span></button>
+        <button id="growthBtn" class="glass" type="button">↟ <span data-th="ชมการเติบโต" data-en="GROW">ชมการเติบโต</span></button>
+      </div>
+    </div>
+
+    <section class="gift-area" id="giftArea">
+      <div class="gift-caption" data-th="มีของขวัญสำหรับพี่" data-en="A GIFT FOR YOU">มีของขวัญสำหรับพี่</div>
+      <button id="giftButton" class="gift-button" type="button" aria-label="Open your gift">
+        <span class="gift-box"><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span><span class="gift-bow"></span></span>
+        <span class="gift-glow"></span>
+      </button>
+      <div class="gift-label">A Gift for You</div>
+    </section>
+
+    <div class="loading" id="loading"><span class="spinner"></span><span data-th="กำลังเตรียมเวทมนตร์เล็ก ๆ..." data-en="PREPARING A LITTLE MAGIC...">กำลังเตรียมเวทมนตร์เล็ก ๆ...</span></div>
+    <div class="error" id="error" hidden>ไม่สามารถเปิดฉาก 3D ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</div>
+
+    <section class="opening" id="opening" aria-hidden="true">
+      <div class="opening-light"></div><div class="opening-sparkles" id="sparkles"></div>
+      <div class="opening-message" data-th="สำหรับพี่ไอวี..." data-en="For Pivy...">สำหรับพี่ไอวี...</div>
+      <button id="skipOpening" class="skip" type="button" data-th="ข้าม" data-en="SKIP">ข้าม</button>
+    </section>
+
+    <section class="letter-screen" id="letterScreen" aria-hidden="true">
+      <article class="letter">
+        <div class="letter-corner corner-tl">✧</div><div class="letter-corner corner-tr">♡</div>
+        <div class="letter-corner corner-bl">♡</div><div class="letter-corner corner-br">✧</div>
+        <p class="letter-kicker">A CHRISTMAS LETTER</p>
+        <div class="ornament-line"><span>✦</span></div>
+        <h2 data-th="ถึงพี่ไอวี" data-en="To Pivy">ถึงพี่ไอวี</h2>
+        <div class="letter-body" id="letterBody">
+          <div class="thai-letter">
+            <p>สุขสันต์วันคริสต์มาสนะครับพี่ไอวี</p>
+            <p>ขอบคุณที่อยู่ด้วยกันมาจนถึงวันนี้นะครับ ไม่ว่าเราจะผ่านเรื่องอะไรมาด้วยกันบ้าง ทั้งวันที่มีความสุข วันที่ทะเลาะกัน วันที่พี่โกรธ หรือบางวันที่ผมรู้สึกน้อยใจและเหมือนถูกละเลย ผมก็ยังขอบคุณที่พี่ยังคงอยู่ตรงนี้และจับมือกันมาจนถึงวันนี้</p>
+            <p>ขอบคุณที่ใช้คริสต์มาสปีนี้ด้วยกันนะครับ ผมหวังว่าเราจะได้ใช้คริสต์มาสด้วยกันในทุก ๆ ปีต่อจากนี้ และอยู่ด้วยกันไปตลอดเลย</p>
+            <p>ถ้าที่ผ่านมาผมทำอะไรผิดพลาดไป ผมขอโทษจากใจจริงนะครับ ผมอาจจะมีหลายอย่างที่ยังทำได้ไม่ดี แต่ผมอยากให้พี่รู้ว่าผมรักพี่มาก ๆ และรักพี่ด้วยหัวใจทั้งหมดที่ผมมี</p>
+            <p>ในชีวิตประจำวัน ไม่ว่าจะตอนกินข้าวหรือตอนกำลังทำอะไรอยู่ ผมก็มักจะคิดถึงพี่อยู่เสมอ ผมอยากมีวันที่เราได้ใช้ชีวิตอยู่ด้วยกัน ได้ไปเที่ยวด้วยกัน ไปช้อปปิ้งด้วยกัน ออกไปทำอะไรด้วยกัน และได้ใช้ช่วงวันหยุดคริสต์มาสด้วยกันในทุก ๆ ปี</p>
+            <p>ผมอยากสร้างความทรงจำดี ๆ กับพี่ไปเรื่อย ๆ และอยากให้พี่อยู่ข้าง ๆ ผมแบบนี้ไปนาน ๆ นะครับ</p>
+            <p class="letter-ending">ผมรักพี่มาก ๆ นะครับ จุ๊บ ๆ</p>
+          </div>
+          <div class="english-letter" hidden>
+            <p>Merry Christmas, Pivy.</p>
+            <p>Thank you for staying with me until today. Whatever we have been through together — the happy moments, the arguments, the times you were upset, and the days when I felt hurt or a little overlooked — I am still grateful that you are here and that we have made it this far together.</p>
+            <p>Thank you for spending this Christmas with me. I hope we get to spend every Christmas together from now on, and stay by each other’s side for a lifetime.</p>
+            <p>I am truly sorry for the things I have done wrong. I know there are things I could have done better, but I want you to know that I love you so much, with all my heart.</p>
+            <p>In the middle of ordinary days — when I am eating or doing just about anything — I find myself thinking of you. I dream of the day we can share a home, travel together, go shopping, go on little outings, and enjoy Christmas holidays side by side.</p>
+            <p>I want to keep making beautiful memories with you, and I hope you will stay close to me for a long, long time.</p>
+            <p class="letter-ending">I love you so, so much. Kisses.</p>
+          </div>
+        </div>
+        <div class="letter-footer"><span>WITH ALL MY LOVE</span><span>✦</span></div>
+        <button id="backToTree" class="back-button" type="button" data-th="กลับไปหาต้นคริสต์มาส" data-en="BACK TO THE TREE">กลับไปหาต้นคริสต์มาส</button>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
